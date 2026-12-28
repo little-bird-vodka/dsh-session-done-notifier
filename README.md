@@ -8,7 +8,7 @@ A DSH desktop plugin that shows a bottom-right popup when a session needs you:
 
 It works while the DSH window is minimized, covered, or hidden in the tray. A click restores the window, brings it to the front, and reopens the session that sent the reminder.
 
-Windows-only. DSH Desktop `0.2.3-alpha.2` is the tested version (`engines.dsh` allows `>=0.2.3-alpha.2 <0.3.0`).
+Windows-only. DSH Desktop `0.4.0-rc.1` is the tested version (`engines.dsh` allows `^0.4.0-rc.1`, i.e. DSH 0.4.x).
 
 ## Features
 
@@ -21,13 +21,13 @@ Windows-only. DSH Desktop `0.2.3-alpha.2` is the tested version (`engines.dsh` a
 
 ## Install
 
-From GitHub (works without npm):
+From GitHub (currently the published `0.2.3` release; the `0.3.0` DSH 0.4 update is local and not pushed yet):
 
 ```sh
 dsh plugin --profile desktop add github:little-bird-vodka/dsh-session-done-notifier
 ```
 
-Pin a release commit when you want a reproducible install:
+Pin a published release commit when you want a reproducible install (example: `0.2.3`):
 
 ```sh
 dsh plugin --profile desktop add git+https://github.com/little-bird-vodka/dsh-session-done-notifier.git#4bb44bb7fbbe6abf20265aa88989300aac70dcc8
@@ -39,7 +39,7 @@ From npm, when published:
 dsh plugin --profile desktop add dsh-session-done-notifier
 ```
 
-From source, with the package directory available locally:
+From this local checkout, with the package directory available locally:
 
 ```text
 plugin_manager(action="install_bundle",
@@ -131,8 +131,8 @@ The source session is written to `%TEMP%\dsh-session-done-notifier-activate-<pid
 
 - **Windows only.** The helper uses WPF, PowerShell, `winmm`, `user32`, and the Electron window class `Chrome_WidgetWin_1`. On other platforms the Host half stays idle.
 - **Desktop shell facts.** Tray restore depends on the shell's single-instance behavior, `ELECTRON_RUN_AS_NODE` in the Host environment, and the window's `rcNormalPosition`. A future desktop shell may change these; `engines.dsh` is a tested range, not a guarantee.
-- **Internal DSH events.** `api-session/status`, `session/event`, `turn/end`, `uiSession.sessionStatus`, and `webServer` routes are used by this plugin; DSH upgrades can change them.
-- **Client service injection.** The approval observer reads `ctx.uiSession.sessionStatus`, a separate Cordis service since DSH `0.2.2-rc.2`. Versions 0.2.1 and later inject `uiSession.sessionStatus`; without that inject the read throws during `apply`, the Client half unloads, and the composer toggles, click-to-return, and approval popups disappear while Host-side notifications keep working. 0.2.0 had this bug on DSH `0.2.3-alpha.2`.
+- **Internal DSH events.** `api-session/status`, `session/event`, `turn/end`, `uiSession.sessionStatus`, and `webServer` routes are used by this plugin; DSH upgrades can change them. Version 0.3.0 was checked against DSH `0.4.0-rc.1`; the Host event payloads, settings/activation/pending routes, and approval pending-interaction fields are unchanged there.
+- **Client service injection.** The approval observer reads `ctx.uiSession.sessionStatus`, a separate Cordis associated service since DSH `0.2.2-rc.2`. DSH `0.4` names that key `uiSession:sessionStatus` (the property access stays `ctx.uiSession.sessionStatus`), so 0.3.0 injects both `uiSession` and `uiSession:sessionStatus`; without the injection the read throws during `apply`, the Client half unloads, and the composer toggles, click-to-return, and approval popups disappear while Host-side notifications keep working. Versions 0.2.1 through 0.2.3 injected the old dotted key.
 - **Route admission.** DSH `0.2.2-rc.2` removed `ctx.connection.requestRejection` and made every WebServer route `auth: 'required'` by default. 0.2.2 relies on the admitted Peer passed to the handler; 0.2.1 still called the removed method, so its routes answered 400 and the composer toggles reverted, click-to-return never consumed the activation file, and approval reports were dropped.
 - **Host process crash.** If the DSH Host process itself crashes or is killed, no popup is possible: the plugin and the popup helper live in that process. A failed turn that ends with `turn/end: error` is covered.
 - **Approvals need a connected Client.** They are reported from the Client's pending-interaction state; if no Client is connected, the approval UI is unavailable too.
@@ -186,6 +186,9 @@ Both entries install from the pinned Git commit while no npm release exists. The
 - On `0.2.3-alpha.2` with 0.2.3: with the bell off and the speaker on, a session completion and an `ask_user_question` call each played the full chime with no popup; sound-only playback is synchronous, so the helper cannot exit before the 1.29 s chime ends. An async first attempt logged `played` but was cut off by the immediate exit, which is why 0.2.3 waits for playback.
 - Pending checks on 0.2.3: a popup click switching back to another session (the navigation itself), a real approval popup, and a live failed-turn popup.
 - The `error`/`aborted` copy and icons were exercised against real `turn/end` reasons from local session logs, but a live failed-turn popup is still an occasional check rather than a scripted test.
+- On `0.4.0-rc.1` with 0.3.0 (2026-12-28): the profile bundle loads with the Host row `include:session-done-notifier` active and the Client `conversation.input.right` occupant `session-done-notifier` active. Both composer toggles flip the bell/speaker icons and persist `enabled`/`sound` to `$DSH_HOME/session-done-notifier.json`. A temporary Host-level regression harness against the real plugin module and the bundled PowerShell helper verified the settings route's 401/403 admission checks and persistence, question, plan-review, completed, error, and approval popups (with approval replay dedupe), subagent silence, and one-shot activation-file consumption; each helper loaded its WPF window. A direct helper run rendered the card visually on the current desktop and closed after its timer.
+- On `0.4.0-rc.1` with 0.3.0, live use after the update: a real turn-completion popup appeared from the running Host; clicking it wrote the source Session's activation file, brought the DSH window to the foreground, and closed the popup. A live question popup was also observed.
+- Remaining live spot check on 0.3.0: a live approval card. The approval report route and its popup path were exercised by the Host harness, including replay dedupe.
 
 ## License
 

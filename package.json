@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-done-notifier",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "description": "Bottom-right desktop popups with an optional Windows chime when a DSH session finishes, asks a question, or waits for approval, including while the window is minimized or in the tray.",
   "license": "MIT",
   "author": "little-bird-vodka",
@@ -20,7 +20,7 @@
     "windows"
   ],
   "engines": {
-    "dsh": ">=0.2.3-alpha.2 <0.3.0"
+    "dsh": "^0.4.0-rc.1"
   },
   "publishConfig": {
     "access": "public"
@@ -52,7 +52,10 @@
       "immediately": true,
       "inject": [
         "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-chat"
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-session-status",
+        "@deepseek-ai/dsh-client-ui-workspace"
       ]
     }
   }
