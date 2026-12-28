@@ -21,16 +21,16 @@ Windows-only. DSH Desktop `0.4.0-rc.1` is the tested version (`engines.dsh` allo
 
 ## Install
 
-From GitHub (currently the published `0.2.3` release; the `0.3.0` DSH 0.4 update is local and not pushed yet):
+From GitHub:
 
 ```sh
 dsh plugin --profile desktop add github:little-bird-vodka/dsh-session-done-notifier
 ```
 
-Pin a published release commit when you want a reproducible install (example: `0.2.3`):
+Pin the `0.3.0` release commit when you want a reproducible install:
 
 ```sh
-dsh plugin --profile desktop add git+https://github.com/little-bird-vodka/dsh-session-done-notifier.git#4bb44bb7fbbe6abf20265aa88989300aac70dcc8
+dsh plugin --profile desktop add git+https://github.com/little-bird-vodka/dsh-session-done-notifier.git#e7f9b8559d59f1c5cf789eb824665cebdac2c670
 ```
 
 From npm, when published:
@@ -172,10 +172,10 @@ Install a local checkout with `plugin_manager install_bundle` and restart DSH af
 
 ## Listings
 
-- **Open Plugin Market (dshopen)**: listed from commit `76852da` with 0.2.0; the 0.2.3 update is requested in [issue #290](https://github.com/polang233/dsh-plugin-index/issues/290#issuecomment-7154729400).
-- **dsh.works**: listed with 0.2.0 ([PR #223](https://github.com/dshworks/awesome-dsh-plugins/pull/223), following the closed #222); the 0.2.3 re-verification is [PR #258](https://github.com/dshworks/awesome-dsh-plugins/pull/258).
+- **Open Plugin Market (dshopen)**: listed from commit `76852da` with 0.2.0; 0.2.3 was accepted in [issue #290](https://github.com/polang233/dsh-plugin-index/issues/290#issuecomment-7182761057), and the 0.3.0 update is requested in [comment 8152028799](https://github.com/polang233/dsh-plugin-index/issues/290#issuecomment-8152028799).
+- **dsh.works**: listed with 0.2.0 ([PR #223](https://github.com/dshworks/awesome-dsh-plugins/pull/223), following the closed #222); the 0.2.3 re-verification was folded into [PR #304](https://github.com/dshworks/awesome-dsh-plugins/pull/304) and currently carries 0.2.3 verified against `0.3.0-rc.4`. The 0.3.0 / `0.4.0-rc.1` re-verification is [PR #327](https://github.com/dshworks/awesome-dsh-plugins/pull/327).
 
-Both entries install from the pinned Git commit while no npm release exists. The 0.2.0 listing is affected by the Client-half and route bugs fixed in 0.2.2, and lacks the 0.2.3 independent sound toggle.
+Both indexes install from the pinned Git commit while no npm release exists.
 
 ## Verification
 - Turn completion, question, approval, session-targeted click, tray/minimized/covered/visible click restore, and both toggles were verified on DSH `0.2.1-rc.2`.

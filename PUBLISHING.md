@@ -7,21 +7,23 @@ installable source. Both community indexes accept that form.
 ## Git-only listing (no npm account)
 
 - Repository: `https://github.com/little-bird-vodka/dsh-session-done-notifier`
-- Version: `0.3.0` (local, unreleased)
-- Commit: `TBD` (local working tree; tag `session-done-notifier@0.3.0` not created yet)
+- Version: `0.3.0`
+- Commit: `e7f9b8559d59f1c5cf789eb824665cebdac2c670` (tag `session-done-notifier@0.3.0`)
 - Package root: repository root (no `path:`)
-- Install (after 0.3.0 is pushed): `dsh plugin --profile desktop add github:little-bird-vodka/dsh-session-done-notifier`
+- Install: `dsh plugin --profile desktop add github:little-bird-vodka/dsh-session-done-notifier`
 
 **dshopen**: use the [plugin request](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml)
 with the repo URL, version, full 40-character SHA, MIT license, tested DSH
 version, and a Windows-only note. A pinned Git listing is upgraded only after a
-maintainer checks the new commit, so reply in the issue for later releases.
+maintainer checks the new commit, so reply in the issue for later releases. The
+0.3.0 update is requested in [issue #290](https://github.com/polang233/dsh-plugin-index/issues/290#issuecomment-8152028799).
 
 **dsh.works**: add one entry to `data/plugins.json` in
 [dshworks/awesome-dsh-plugins](https://github.com/dshworks/awesome-dsh-plugins)
 with `repo`, no `npm`, `verifiedAgainst: "0.4.0-rc.1"`, `lastVerified:
 "2026-12-28"`, and an honest `status`. The site generates
-`dsh plugin --profile web add github:<repo>` for a Git-only entry.
+`dsh plugin --profile web add github:<repo>` for a Git-only entry. The 0.3.0
+re-verification is [PR #327](https://github.com/dshworks/awesome-dsh-plugins/pull/327).
 
 ## Prerequisites for npm
 
